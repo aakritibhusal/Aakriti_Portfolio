@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="240" viewBox="0 0 560 240">
+  <rect x="10" y="40" width="160" height="160" rx="12" fill="#7aa2ff"/>
+  <text x="90" y="120" text-anchor="middle" fill="#fff" font-family="Inter" font-size="14">Browser (HTML/CSS/JS)</text>
+  <rect x="200" y="40" width="160" height="160" rx="12" fill="#0ea5e9"/>
+  <text x="280" y="120" text-anchor="middle" fill="#fff" font-family="Inter" font-size="14">Server (API)</text>
+  <rect x="390" y="40" width="160" height="160" rx="12" fill="#3457d5"/>
+  <text x="470" y="120" text-anchor="middle" fill="#fff" font-family="Inter" font-size="14">Database</text>
+  <path d="M170 120h30M360 120h30" stroke="#fff" stroke-width="2"/>
+  <polygon points="200,120 192,116 192,124" fill="#fff"/>
+  <polygon points="390,120 382,116 382,124" fill="#fff"/>
+</svg>

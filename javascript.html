@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="CET138 ePortfolio showcasing Full Stack fundamentals: HTML, CSS, Bootstrap, JavaScript."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>JavaScript — DOM, Storage, and Fetch</title>
+    <style>
+      .hero {
+        background: linear-gradient(
+          135deg,
+          rgba(122, 162, 255, 0.15),
+          rgba(14, 165, 233, 0.12)
+        );
+        padding: 3rem 2rem;
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+        color: var(--brand);
+      }
+      .hero p {
+        color: var(--muted);
+        font-size: 1.1rem;
+      }
+      .counter {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 2rem;
+        font-weight: bold;
+        color: var(--brand);
+        margin: 2rem 0;
+      }
+      .counter-button {
+        flex: 1 1 120px;
+        max-width: 150px;
+        padding: 0.75rem 1rem;
+        font-size: 1.5rem;
+        background-color: var(--brand);
+        color: white;
+        border: none;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+      .counter-button:hover {
+        background-color: var(--accent);
+      }
+      .counter span {
+        flex: 1 1 80px;
+        text-align: center;
+        font-size: 2rem;
+        font-weight: 600;
+        color: var(--brand);
+      }
+      .form-validation input[type="email"] {
+        width: 100%;
+        padding: 1.2rem;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--muted);
+        box-sizing: border-box;
+      }
+      .form-validation input[type="email"]:focus {
+        outline: none;
+        border-color: var(--brand);
+      }
+      .todo__list {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0;
+        max-height: 250px;
+        overflow-y: auto;
+      }
+      .todo__list-item {
+        background: var(--surface);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        padding: 0.5rem;
+        margin-bottom: 0.75rem;
+        border-radius: 0.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .todo__list-item button {
+        background-color: transparent;
+        border: none;
+        color: var(--brand);
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      .todo__list-item button:hover {
+        text-decoration: underline;
+      }
+      .todo input[type="text"] {
+        width: 100%;
+        padding: 1rem;
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--muted);
+        box-sizing: border-box;
+      }
+      .todo input[type="text"]:focus {
+        outline: none;
+        border-color: var(--brand);
+      }
+      .actions {
+        margin-top: 1rem;
+      }
+      .accordion__trigger {
+        background: var(--surface);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        padding: 1rem;
+        width: 100%;
+        text-align: left;
+        font-size: 1.25rem;
+        cursor: pointer;
+        margin-bottom: 0.5rem;
+        border-radius: 0.5rem;
+      }
+      .accordion__trigger:focus {
+        outline: 2px solid var(--brand);
+      }
+      .accordion__trigger[aria-expanded="true"] {
+        background-color: rgba(0, 0, 0, 0.05);
+      }
+      .accordion__content {
+        padding: 1rem;
+        background-color: var(--surface);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        margin-bottom: 1rem;
+        border-radius: 0.5rem;
+      }
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        background-color: var(--surface);
+      }
+      .navbar .brand {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--brand);
+      }
+      .nav__menu {
+        list-style: none;
+        display: flex;
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+      }
+      .nav__menu li a {
+        text-decoration: none;
+        color: var(--brand);
+        font-weight: bold;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        display: block;
+      }
+      .nav__menu li a:hover {
+        background-color: var(--accent);
+      }
+      .nav__toggle {
+        display: none;
+        background-color: var(--brand);
+        color: white;
+        border: none;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.5rem;
+        cursor: pointer;
+      }
+      @media (max-width: 768px) {
+        .nav__menu {
+          display: none;
+          flex-direction: column;
+          width: 100%;
+          background-color: var(--surface);
+        }
+        .nav__menu.show {
+          display: flex;
+        }
+        .nav__toggle {
+          display: block;
+        }
+        .nav__menu li a {
+          text-align: center;
+          padding: 1rem;
+          width: 100%;
+        }
+        .counter {
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+        .counter-button {
+          width: 100%;
+          max-width: none;
+          font-size: 1.25rem;
+        }
+        .counter span {
+          font-size: 1.5rem;
+        }
+      }
+      /* Footer Styling */
+      .site-footer {
+        background-color: var(--surface);
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        padding: 1.5rem 1.5rem;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.875rem;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .site-footer a {
+        color: var(--brand);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.2s ease;
+      }
+
+      .site-footer a:hover {
+        color: var(--accent);
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 576px) {
+        .site-footer {
+          font-size: 0.8rem;
+          padding: 1rem;
+        }
+      }
+
+      /* Dark Mode */
+      body[data-theme="dark"] .site-footer {
+        background-color: var(--surface);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        color: var(--muted);
+      }
+
+      body[data-theme="dark"] .site-footer a {
+        color: var(--brand);
+      }
+
+      body[data-theme="dark"] .site-footer a:hover {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="navbar" aria-label="Primary">
+        <a class="brand" href="index.html">CET138 ePortfolio</a>
+        <button
+          class="nav__toggle"
+          aria-expanded="false"
+          aria-controls="navMenu"
+          onclick="toggleMenu()"
+        >
+          Menu
+        </button>
+        <ul id="navMenu" class="nav__menu">
+          <li><a href="fullstack.html">What is Full Stack?</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="container">
+      <section class="hero">
+        <h1>JavaScript Demonstration</h1>
+        <p class="lead">
+          This page includes examples of dynamic DOM manipulation, form
+          validation, and task management, demonstrating my understanding of
+          JavaScript functionality.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>1. Interactive Counter</h2>
+        <p>
+          This is a simple counter that increases or decreases the number when
+          clicked.
+        </p>
+        <div class="counter">
+          <button class="counter-button" id="increaseBtn">Increase</button>
+          <span id="counterValue">0</span>
+          <button class="counter-button" id="decreaseBtn">Decrease</button>
+        </div>
+      </section>
+
+      <section class="card form-validation">
+        <h2>2. Form Validation</h2>
+        <p>
+          This form validates the email input and ensures it matches the correct
+          format.
+        </p>
+        <form id="validationForm">
+          <input
+            type="email"
+            id="emailInput"
+            placeholder="Enter your email"
+            required
+          />
+          <div class="invalid-feedback" id="emailError"></div>
+          <button type="submit" class="btn btn-custom">Submit</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>3. To-Do List (localStorage)</h2>
+        <form id="todoForm" class="todo">
+          <input
+            id="todoInput"
+            type="text"
+            placeholder="Add a task…"
+            aria-label="Task"
+          />
+          <button class="btn" type="submit">Add</button>
+        </form>
+        <ul id="todoList" class="todo__list" aria-live="polite"></ul>
+        <div class="actions">
+          <button id="clearTodos" class="btn btn--ghost">Clear All</button>
+        </div>
+        <p class="muted">
+          Tasks persist across reloads via <code>localStorage</code>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <strong>CET138 ePortfolio</strong> - Aakriti Bhusal (SID:240815031)
+        <br />
+        <a href="index.html">Home</a>
+      </p>
+      <p class="muted">
+        This site demonstrates understanding of HTML, CSS, Bootstrap, and
+        JavaScript.
+      </p>
+    </footer>
+    
+    <script>
+      function toggleMenu() {
+        document.getElementById("navMenu").classList.toggle("show");
+      }
+
+      const counterValue = document.getElementById("counterValue");
+      const increaseBtn = document.getElementById("increaseBtn");
+      const decreaseBtn = document.getElementById("decreaseBtn");
+      let count = 0;
+      increaseBtn.addEventListener("click", () => {
+        count++;
+        counterValue.textContent = count;
+      });
+      decreaseBtn.addEventListener("click", () => {
+        if (count > 0) {
+          count--;
+          counterValue.textContent = count;
+        }
+      });
+
+      const validationForm = document.getElementById("validationForm");
+      const emailInput = document.getElementById("emailInput");
+      const emailError = document.getElementById("emailError");
+      validationForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        if (!email || !validateEmail(email)) {
+          emailError.textContent = "Please enter a valid email address.";
+          emailInput.classList.add("is-invalid");
+        } else {
+          emailError.textContent = "";
+          emailInput.classList.remove("is-invalid");
+          alert("Form submitted successfully!");
+        }
+      });
+      function validateEmail(email) {
+        return /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/.test(email);
+      }
+
+      const todoForm = document.getElementById("todoForm");
+      const todoInput = document.getElementById("todoInput");
+      const todoList = document.getElementById("todoList");
+      const clearTodosButton = document.getElementById("clearTodos");
+
+      window.addEventListener("load", () => {
+        const savedTodos = JSON.parse(localStorage.getItem("todos")) || [];
+        savedTodos.forEach((task) => addTaskToDOM(task));
+      });
+
+      function addTaskToDOM(task) {
+        const li = document.createElement("li");
+        li.classList.add("todo__list-item");
+        li.innerHTML = `<span>${task}</span><button class="btn btn--ghost delete-btn" aria-label="Delete task">Delete</button>`;
+        todoList.appendChild(li);
+        li.querySelector(".delete-btn").addEventListener("click", () => {
+          li.remove();
+          saveTodos();
+        });
+      }
+
+      todoForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const newTask = todoInput.value.trim();
+        if (newTask !== "") {
+          addTaskToDOM(newTask);
+          todoInput.value = "";
+          saveTodos();
+        }
+      });
+
+      function saveTodos() {
+        const tasks = [];
+        document
+          .querySelectorAll(".todo__list-item span")
+          .forEach((task) => tasks.push(task.textContent));
+        localStorage.setItem("todos", JSON.stringify(tasks));
+      }
+
+      clearTodosButton.addEventListener("click", () => {
+        todoList.innerHTML = "";
+        localStorage.removeItem("todos");
+      });
+    </script>
+  </body>
+</html>

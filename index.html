@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="CET138 ePortfolio showcasing Full Stack fundamentals: HTML, CSS, Bootstrap, JavaScript." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>CET138 ePortfolio — Home</title>
+
+    <style>
+      :root {
+        --brand: #4e73df;
+        --accent: #36b9cc;
+        --surface: #ffffff;
+        --card: #ffffff;
+        --muted: #6c757d;
+      }
+      
+      body {
+        font-family: "Inter", sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8f9fa;
+      }
+
+      /* Custom Navbar */
+      .navbar-custom {
+        padding: 1rem 1.5rem;
+        background-color: var(--surface);
+      }
+      
+      .navbar-brand-custom {
+        color: var(--brand) !important;
+        font-weight: bold;
+        font-size: 1.5rem;
+        text-decoration: none;
+      }
+      
+      .nav-link-custom {
+        color: var(--brand) !important;
+        font-weight: 600;
+        padding: 0.5rem 1rem !important;
+        border-radius: 0.5rem;
+        transition: background-color 0.2s ease;
+      }
+      
+      .nav-link-custom:hover {
+        background-color: var(--accent);
+        color: #fff !important;
+      }
+      
+      /* Hero Section */
+      .hero-custom {
+        padding: 3rem 1.25rem;
+        background: linear-gradient(135deg, rgba(122, 162, 255, 0.15), rgba(14, 165, 233, 0.12));
+        border-radius: 1.25rem;
+        margin-bottom: 2rem;
+        text-align: center;
+      }
+
+      .hero-custom h1 {
+        font-size: 2.5rem;
+        color: var(--brand);
+      }
+
+      .hero-custom p {
+        color: var(--muted);
+        margin-bottom: 1rem;
+      }
+
+      .hero-cta a {
+        display: inline-block;
+        margin: 0.5rem;
+        padding: 0.75rem 1.25rem;
+        background-color: var(--brand);
+        color: #fff;
+        border-radius: 0.75rem;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+      }
+
+      .hero-cta a:hover {
+        background-color: var(--accent);
+      }
+
+      /* Card Styling */
+      .card-custom {
+        background: var(--card);
+        padding: 1.5rem;
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+        height: 100%;
+        border: none;
+      }
+
+      .card-custom:hover {
+        transform: translateY(-5px);
+      }
+
+      .card-custom h2 {
+        color: var(--brand);
+      }
+
+      .card-custom a {
+        display: block;
+        margin-top: 1rem;
+        padding: 0.75rem 1rem;
+        background: var(--brand);
+        color: white;
+        text-align: center;
+        border-radius: 0.75rem;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+      }
+
+      .card-custom a:hover {
+        background-color: var(--accent);
+      }
+
+      /* Footer Styling */
+      .site-footer {
+        background-color: var(--surface);
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        padding: 1.5rem;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.875rem;
+        margin-top: 2rem;
+      }
+
+      .site-footer a {
+        color: var(--brand);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.2s ease;
+      }
+
+      .site-footer a:hover {
+        color: var(--accent);
+      }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation using Bootstrap navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand-custom" href="index.html">CET138 ePortfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="fullstack.html">What is Full Stack?</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="html.html">HTML</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="css.html">CSS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="bootstrap.html">Bootstrap</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="javascript.html">JavaScript</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        <!-- Hero Section -->
+        <section class="hero-custom">
+            <h1>Full Stack Fundamentals Portfolio</h1>
+            <p class="lead">
+                A concise collection of working examples and explanations that meet
+                the CET138 Assignment 1 criteria.
+            </p>
+            <div class="hero-cta">
+                <a href="fullstack.html">Start with "What is Full Stack?"</a>
+                <a href="html.html">Jump to HTML</a>
+            </div>
+        </section>
+
+        <!-- Cards Grid using Bootstrap grid -->
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            <div class="col">
+                <div class="card card-custom">
+                    <div class="card-body">
+                        <h2 class="card-title">What is Full Stack Development?</h2>
+                        <p class="card-text">
+                            Short overview of client-server, front end vs back end, databases,
+                            and deployment.
+                        </p>
+                        <a href="fullstack.html" class="mt-3">View</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card card-custom">
+                    <div class="card-body">
+                        <h2 class="card-title">HTML</h2>
+                        <p class="card-text">
+                            Semantic structure, accessible forms, tables with captions, and
+                            media.
+                        </p>
+                        <a href="html.html" class="mt-3">View</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card card-custom">
+                    <div class="card-body">
+                        <h2 class="card-title">CSS</h2>
+                        <p class="card-text">
+                            Modern layout with Flexbox/Grid, custom properties, responsive
+                            design, and dark mode.
+                        </p>
+                        <a href="css.html" class="mt-3">View</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card card-custom">
+                    <div class="card-body">
+                        <h2 class="card-title">Bootstrap</h2>
+                        <p class="card-text">
+                            Responsive grid, utilities, components (navbar, cards, modal) using
+                            Bootstrap.
+                        </p>
+                        <a href="bootstrap.html" class="mt-3">View</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card card-custom">
+                    <div class="card-body">
+                        <h2 class="card-title">JavaScript</h2>
+                        <p class="card-text">
+                            DOM manipulation, localStorage, modules, and fetching data to render
+                            views.
+                        </p>
+                        <a href="javascript.html" class="mt-3">View</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>
+            <strong>CET138 ePortfolio</strong> - Aakriti Bhusal (SID:240815031)
+            <br />
+            <a href="index.html">Home</a>
+        </p>
+        <p class="muted">
+            This site demonstrates understanding of HTML, CSS, Bootstrap, and
+            JavaScript.
+        </p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

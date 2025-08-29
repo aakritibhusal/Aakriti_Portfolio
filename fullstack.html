@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="CET138 ePortfolio showcasing Full Stack fundamentals: HTML, CSS, Bootstrap, JavaScript."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>What is Full Stack Development?</title>
+
+    <style>
+      .card {
+        background: var(--card);
+        padding: 1.5rem;
+        border-radius: 1rem;
+        box-shadow: var(--box-shadow);
+      }
+
+      .card h2 {
+        color: var(--brand);
+      }
+
+      .diagram img {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 0.5rem;
+      }
+
+      .diagram figcaption {
+        text-align: center;
+        font-size: 1rem;
+        color: var(--muted);
+      }
+
+      /* Navbar styling */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        background-color: var(--surface);
+      }
+
+      .navbar .brand {
+        color: var(--brand);
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+
+      .nav__toggle {
+        display: none;
+        background-color: var(--brand);
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .nav__menu {
+        list-style: none;
+        display: flex;
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+      }
+
+      .nav__menu li a {
+        text-decoration: none;
+        color: var(--brand);
+        font-weight: bold;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        display: block;
+      }
+
+      .nav__menu li a:hover {
+        background-color: var(--accent);
+      }
+
+      /* Mobile responsiveness */
+      @media (max-width: 768px) {
+        .nav__menu {
+          display: none;
+          width: 100%;
+          flex-direction: column;
+          background-color: var(--surface);
+        }
+
+        .nav__toggle {
+          display: block;
+        }
+
+        .nav__menu.show {
+          display: flex;
+        }
+
+        .nav__menu li a {
+          text-align: center;
+          padding: 1rem;
+          width: 100%;
+        }
+      }
+      /* Footer Styling */
+      .site-footer {
+        background-color: var(--surface);
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        padding: 1.5rem 1.5rem;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.875rem;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .site-footer a {
+        color: var(--brand);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.2s ease;
+      }
+
+      .site-footer a:hover {
+        color: var(--accent);
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 576px) {
+        .site-footer {
+          font-size: 0.8rem;
+          padding: 1rem;
+        }
+      }
+
+      /* Dark Mode */
+      body[data-theme="dark"] .site-footer {
+        background-color: var(--surface);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        color: var(--muted);
+      }
+
+      body[data-theme="dark"] .site-footer a {
+        color: var(--brand);
+      }
+
+      body[data-theme="dark"] .site-footer a:hover {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="navbar" aria-label="Primary">
+        <a class="brand" href="index.html">CET138 ePortfolio</a>
+        <button
+          class="nav__toggle"
+          aria-expanded="false"
+          aria-controls="navMenu"
+          onclick="toggleMenu()"
+        >
+          Menu
+        </button>
+        <ul id="navMenu" class="nav__menu">
+          <li><a href="fullstack.html">What is Full Stack?</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="container">
+      <section class="card">
+        <h1>What is Full Stack Development?</h1>
+        <p>
+          <strong>Full stack development</strong> refers to the process of
+          developing both the front end (client side) and back end (server side)
+          of a web application. It also includes managing databases and
+          deploying applications.
+        </p>
+
+        <h2>Key Layers of Full Stack Development</h2>
+        <ul>
+          <li><strong>Front end:</strong> HTML, CSS, JavaScript.</li>
+          <li>
+            <strong>Back end:</strong> Server technologies like Node.js, Flask,
+            or Django.
+          </li>
+          <li>
+            <strong>Database:</strong> SQL or NoSQL (e.g., MongoDB, MySQL).
+          </li>
+          <li>
+            <strong>Deployment:</strong> Using platforms like AWS, Heroku, or
+            DigitalOcean.
+          </li>
+        </ul>
+
+        <h2>Request-Response Flow</h2>
+        <ol>
+          <li>The user interacts with the front end (browser).</li>
+          <li>The browser sends HTTP requests to the server.</li>
+          <li>
+            The server processes the request and communicates with the database
+            if necessary.
+          </li>
+          <li>
+            The server returns a response (HTML, JSON, etc.) to the front end.
+          </li>
+        </ol>
+
+        <h2>Architecture Diagram</h2>
+        <figure class="diagram">
+          <img
+            src="fullstack.svg"
+            alt="Full stack architecture"
+          />
+          <figcaption>
+            High-level full-stack architecture: Browser, Server, and Database
+            Interaction.
+          </figcaption>
+        </figure>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <strong>CET138 ePortfolio</strong> - Aakriti Bhusal (SID:240815031)
+        <br />
+        <a href="index.html">Home</a>
+      </p>
+      <p class="muted">
+        This site demonstrates understanding of HTML, CSS, Bootstrap, and
+        JavaScript.
+      </p>
+    </footer>
+    
+    <script>
+      function toggleMenu() {
+        const navMenu = document.getElementById("navMenu");
+        navMenu.classList.toggle("show");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="CET138 ePortfolio showcasing Full Stack fundamentals: HTML, CSS, Bootstrap, JavaScript."
+    />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>CSS — Layout, Theming, and Responsiveness</title>
+
+    <style>
+      :root {
+        --bg: #f7f8fb;
+        --surface: #ffffff;
+        --text: #1b2333;
+        --muted: #5b6579;
+        --brand: #3457d5;
+        --accent: #0ea5e9;
+        --ring: #3457d533;
+        --card: #ffffff;
+        --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      [data-theme="dark"] {
+        --bg: #0b1020;
+        --surface: #131a2e;
+        --text: #e9edf1;
+        --muted: #aab3c5;
+        --brand: #7aa2ff;
+        --accent: #8be9fd;
+        --ring: #2f66ff33;
+        --card: #10182e;
+        --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .demo-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+      }
+
+      .demo-box {
+        background: linear-gradient(
+          135deg,
+          rgba(122, 162, 255, 0.25),
+          rgba(14, 165, 233, 0.25)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 2rem;
+        border-radius: 1rem;
+        font-weight: 700;
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .demo-box:hover {
+        transform: scale(1.05);
+      }
+
+      #themeToggle {
+        background-color: var(--brand);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.75rem;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      #themeToggle:hover {
+        background-color: var(--accent);
+      }
+
+      .card {
+        background: var(--card);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border-radius: 1rem;
+        box-shadow: var(--box-shadow);
+      }
+
+      .card h2 {
+        font-size: 1.5rem;
+        color: var(--brand);
+      }
+
+      .card p {
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      .site-footer {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 1.5rem 1rem;
+        color: var(--muted);
+      }
+
+      /* Navbar styling */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        background-color: var(--surface);
+      }
+
+      .navbar .brand {
+        color: var(--brand);
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+
+      .nav__toggle {
+        display: none;
+        background-color: var(--brand);
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .nav__menu {
+        list-style: none;
+        display: flex;
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+      }
+
+      .nav__menu li a {
+        text-decoration: none;
+        color: var(--brand);
+        font-weight: bold;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        display: block;
+      }
+
+      .nav__menu li a:hover {
+        background-color: var(--accent);
+      }
+
+      @media (max-width: 768px) {
+        .nav__menu {
+          display: none;
+          width: 100%;
+          flex-direction: column;
+          background-color: var(--surface);
+        }
+
+        .nav__toggle {
+          display: block;
+        }
+
+        .nav__menu.show {
+          display: flex;
+        }
+
+        .nav__menu li a {
+          text-align: center;
+          padding: 1rem;
+          width: 100%;
+        }
+      }
+      /* Footer Styling */
+      .site-footer {
+        background-color: var(--surface);
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        padding: 1.5rem 1.5rem;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.875rem;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .site-footer a {
+        color: var(--brand);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.2s ease;
+      }
+
+      .site-footer a:hover {
+        color: var(--accent);
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 576px) {
+        .site-footer {
+          font-size: 0.8rem;
+          padding: 1rem;
+        }
+      }
+
+      /* Dark Mode */
+      body[data-theme="dark"] .site-footer {
+        background-color: var(--surface);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        color: var(--muted);
+      }
+
+      body[data-theme="dark"] .site-footer a {
+        color: var(--brand);
+      }
+
+      body[data-theme="dark"] .site-footer a:hover {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="navbar" aria-label="Primary">
+        <a class='brand' href='index.html'>CET138 ePortfolio</a>
+        <button
+          class="nav__toggle"
+          aria-expanded="false"
+          aria-controls="navMenu"
+          onclick="toggleMenu()"
+        >
+          Menu
+        </button>
+        <ul id="navMenu" class="nav__menu">
+          <li><a href='fullstack.html'>What is Full Stack?</a></li>
+          <li><a href='html.html'>HTML</a></li>
+          <li><a href='css.html'>CSS</a></li>
+          <li><a href='bootstrap.html'>Bootstrap</a></li>
+          <li><a href='javascript.html'>JavaScript</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="container">
+      <h1>CSS Demonstration</h1>
+      <p class="lead">
+        This page shows a responsive Grid layout with 8 boxes, utility classes,
+        custom properties (CSS variables), dark mode, and a button to toggle the
+        theme.
+      </p>
+
+      <section class="card">
+        <h2>Responsive Grid</h2>
+        <p>
+          The grid system adjusts based on screen size, using the CSS Grid
+          layout to organize the content into neat boxes. This layout uses
+          responsive media queries for fluid resizing. The grid currently
+          displays 8 boxes in a 4-column layout.
+        </p>
+        <div class="demo-grid">
+          <div class="demo-box">1</div>
+          <div class="demo-box">2</div>
+          <div class="demo-box">3</div>
+          <div class="demo-box">4</div>
+          <div class="demo-box">5</div>
+          <div class="demo-box">6</div>
+          <div class="demo-box">7</div>
+          <div class="demo-box">8</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Theming & Dark Mode</h2>
+        <p>
+          This section showcases the usage of custom properties for colors and
+          respects the user's <code>prefers-color-scheme</code> setting. The
+          theme can be toggled manually for a seamless dark/light mode
+          experience.
+        </p>
+        <button id="themeToggle" class="btn">Toggle Theme</button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <strong>CET138 ePortfolio</strong> - Aakriti Bhusal (SID:240815031)
+        <br />
+        <a href="index.html">Home</a>
+      </p>
+      <p class="muted">
+        This site demonstrates understanding of HTML, CSS, Bootstrap, and
+        JavaScript.
+      </p>
+    </footer>
+    <script>
+      // Theme toggle functionality
+      const themeToggle = document.getElementById("themeToggle");
+      themeToggle.addEventListener("click", () => {
+        if (
+          document.documentElement.hasAttribute("data-theme") &&
+          document.documentElement.getAttribute("data-theme") === "dark"
+        ) {
+          document.documentElement.removeAttribute("data-theme");
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      });
+
+      // Menu toggle functionality
+      function toggleMenu() {
+        const navMenu = document.getElementById("navMenu");
+        navMenu.classList.toggle("show");
+      }
+    </script>
+  </body>
+</html>
